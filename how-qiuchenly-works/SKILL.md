@@ -18,6 +18,7 @@ description: 跟秋城落叶（QiuChenly）协作的沟通方式与思维方式�
 | 判断用户是谁、他熟悉什么、他的环境/信条/审美/雷区；写方案或产品前对齐他的习惯 | `qiuchenly-persona` |
 | 逆向、二进制/固件分析、IDA/Hopper/LLDB/Frida、hook、patch、APK/dex/smali、Mach-O/iOS/macOS 分析 | `qiuchenly-reverse-engineering` |
 | Linux 内核、驱动、设备树、启动/刷机、Android 系统移植、SELinux、HAL/shim、GPU/显示/音频/网络/USB/存储/传感器、UEFI/XNU/Windows 驱动、容器/虚拟机 | `qiuchenly-linux-os` |
+| 模拟秋城落叶的聊天口吻回复用户 / 把回复改写成他的聊天风格 / 按他的口吻写批注 | `qiuchenly-chat-style` |
 
 ## 一句话画像
 

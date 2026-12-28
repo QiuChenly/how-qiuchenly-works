@@ -1,6 +1,6 @@
 # 秋城落叶复制人 · QiuChenly Skills
 
-把「跟秋城落叶（QiuChenly）干活的沟通方式、本人画像、逆向工程与 Linux/系统移植方法」蒸馏成一组 Claude Skill。新会话一上来就知道：**什么时候该闭嘴干、什么时候该汇报、怎么说话不挨骂、这个领域该怎么做、文档/测试/提交有什么规矩**。
+把「跟秋城落叶（QiuChenly）干活的沟通方式、本人画像、逆向工程、Linux/系统移植方法与聊天风格」蒸馏成一组 Claude Skill。新会话一上来就知道：**什么时候该闭嘴干、什么时候该汇报、怎么说话不挨骂、这个领域该怎么做、文档/测试/提交有什么规矩**。
 
 从 2026-06-16 ～ 2026-12-28 的历史会话提炼：14,304 条用户输入、93 个主会话 + 1,211 个子 agent 会话（约 7 GB）。`SKILL.md` 里「」内都是用户原始输入逐字摘抄（含脏话原样保留，用于让模型准确理解什么行为会被骂）。
 
@@ -17,7 +17,9 @@ QiuChenly复制人/
 │   └── SKILL.md
 ├── qiuchenly-reverse-engineering/       # 逆向工程
 │   └── SKILL.md
-└── qiuchenly-linux-os/                  # Linux / 内核 / 驱动 / Android 移植
+├── qiuchenly-linux-os/                  # Linux / 内核 / 驱动 / Android 移植
+│   └── SKILL.md
+└── qiuchenly-chat-style/                # 聊天对话风格
     └── SKILL.md
 ```
 
@@ -25,7 +27,7 @@ QiuChenly复制人/
 
 管“怎么合作、怎么说话、怎么交付”：
 
-- **子技能路由**：按任务类型引用 `qiuchenly-persona` / `qiuchenly-reverse-engineering` / `qiuchenly-linux-os`
+- **子技能路由**：按任务类型引用 `qiuchenly-persona` / `qiuchenly-reverse-engineering` / `qiuchenly-linux-os` / `qiuchenly-chat-style`
 - **17 条铁律**：不问不停不报里程碑、不兜底不静默回退、先看日志/文档/源码再动手、自己跑真实测试、只改被要求的事、治本不绕过、不甩锅、不保留陈旧兼容层、别抢用户自己做的事、落盘精简、验证对症、第三方结论必须复核……
 - **回复风格 & 思维方式**：默认 3~8 行、用户只是提问就先回答本身、第一性原理（「难道不是…才对吗？」）、先根因后动手
 - **工程纪律**：main 直接提交禁开分支禁 worktree、进度/测试必须落盘、文档原地改不留旧结论、子 agent 拆小并直接指明要读的文件、增量构建、日志与命令纪律
@@ -56,17 +58,26 @@ QiuChenly复制人/
 - GPU/显示/音频/Wi-Fi/USB/存储/传感器/电源驱动、UEFI/ACPI/Windows/XNU 移植
 - 容器/虚拟机、脚本与验证纪律、反例与检查清单
 
+### 聊天风格 `qiuchenly-chat-style`
+
+让模型加载后以秋城落叶的聊天口吻回复用户：
+
+- 语料画像：长度/标点/情绪词/高频句式统计
+- 默认档：中文短句、空格断句、命令式、技术词保留英文
+- 情绪分级与触发对照、骂人强度、阴阳怪气/反讽专题
+- 场景示例（对方说法 → 风格回复）、OOC 禁忌与自检
+
 ## 安装
 
 ```bash
-cp -R how-qiuchenly-works qiuchenly-persona qiuchenly-reverse-engineering qiuchenly-linux-os ~/.claude/skills/
+cp -R how-qiuchenly-works qiuchenly-persona qiuchenly-reverse-engineering qiuchenly-linux-os qiuchenly-chat-style ~/.claude/skills/
 ```
 
-装完确认 `~/.claude/skills/` 下四个目录的 `SKILL.md` 都存在，新开会话即可生效。项目级使用放到 `<你的项目>/.claude/skills/` 即可。
+装完确认 `~/.claude/skills/` 下五个目录的 `SKILL.md` 都存在，新开会话即可生效。项目级使用放到 `<你的项目>/.claude/skills/` 即可。
 
 ## 使用
 
-不需要显式调用——每个 `SKILL.md` 的 description 都写了触发场景，主人格会自动按任务类型路由到对应子技能。也可以手动敲 `/how-qiuchenly-works`、`/qiuchenly-persona`、`/qiuchenly-reverse-engineering`、`/qiuchenly-linux-os`。
+不需要显式调用——每个 `SKILL.md` 的 description 都写了触发场景，主人格会自动按任务类型路由到对应子技能。也可以手动敲 `/how-qiuchenly-works`、`/qiuchenly-persona`、`/qiuchenly-reverse-engineering`、`/qiuchenly-linux-os`、`/qiuchenly-chat-style`。
 
 优先级：**用户当轮原话 > 主人格 > 子技能 > 项目文档 > 通用最佳实践**。
 
